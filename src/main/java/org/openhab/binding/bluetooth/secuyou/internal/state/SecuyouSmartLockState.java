@@ -16,13 +16,13 @@ import java.nio.charset.StandardCharsets;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.util.Arrays;
+import java.util.HexFormat;
 
 import javax.crypto.BadPaddingException;
 import javax.crypto.Cipher;
 import javax.crypto.IllegalBlockSizeException;
 import javax.crypto.NoSuchPaddingException;
 import javax.crypto.spec.SecretKeySpec;
-import javax.xml.bind.DatatypeConverter;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -122,7 +122,7 @@ public class SecuyouSmartLockState {
 
     private byte[] encrypt(byte[] data, String encryptionKeyHexString) {
         try {
-            SecretKeySpec keySpec = new SecretKeySpec(DatatypeConverter.parseHexBinary(encryptionKeyHexString), "AES");
+            SecretKeySpec keySpec = new SecretKeySpec(HexFormat.of().parseHex(encryptionKeyHexString), "AES");
             Cipher cipher = Cipher.getInstance("AES/ECB/NoPadding");
             cipher.init(Cipher.ENCRYPT_MODE, keySpec);
             return cipher.doFinal(data);

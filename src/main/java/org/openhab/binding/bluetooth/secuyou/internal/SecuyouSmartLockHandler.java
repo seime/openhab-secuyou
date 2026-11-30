@@ -15,6 +15,7 @@ package org.openhab.binding.bluetooth.secuyou.internal;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -22,8 +23,6 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
-
-import javax.xml.bind.DatatypeConverter;
 
 import org.eclipse.jdt.annotation.Nullable;
 import org.openhab.binding.bluetooth.BluetoothCharacteristic;
@@ -141,7 +140,7 @@ public class SecuyouSmartLockHandler extends ConnectedBluetoothHandler {
             switch (lock.getDeviceState()) {
                 case KEY_GENERATION:
                     if (lock.getAuthenticationState() == AuthenticationState.AUTHENTICATION_IN_PROGRESS) {
-                        logger.info("Received challenge from lock {}", DatatypeConverter.printHexBinary(value));
+                        logger.info("Received challenge from lock {}", HexFormat.of().withUpperCase().formatHex(value));
                         lock.setChallenge(value);
                         BluetoothCharacteristic confirmCharacteristic = device
                                 .getCharacteristic(SecuyouBindingConstants.CONFIRM_CHARACTERISTIC);
@@ -159,8 +158,8 @@ public class SecuyouSmartLockHandler extends ConnectedBluetoothHandler {
                     handleLockStatusUpdated(value);
                     break;
                 default:
-                    logger.info("Received status update {} in state {}, ", DatatypeConverter.printHexBinary(value),
-                            lock.getDeviceState());
+                    logger.info("Received status update {} in state {}, ",
+                            HexFormat.of().withUpperCase().formatHex(value), lock.getDeviceState());
             }
         } else if (SecuyouBindingConstants.LOCK_STATE_CHARACTERISTIC.equals(characteristic.getUuid())) {
             lock.setLockState(value);
@@ -358,7 +357,7 @@ public class SecuyouSmartLockHandler extends ConnectedBluetoothHandler {
                 device.readCharacteristic(lockStateCharacteristic).whenComplete((initialLockState, ex) -> {
                     logger.debug("Initial lock state characteristic {} from device {}: {}",
                             lockStateCharacteristic.getUuid(), address,
-                            DatatypeConverter.printHexBinary(initialLockState));
+                            HexFormat.of().withUpperCase().formatHex(initialLockState));
 
                     lock.setLockState(initialLockState);
                     if (lock.getDeviceState() == DeviceState.KEY_GENERATION) {
@@ -386,7 +385,7 @@ public class SecuyouSmartLockHandler extends ConnectedBluetoothHandler {
                                 device.readCharacteristic(lockStatusCharacteristic).whenComplete((keyData, keyEx) -> {
                                     logger.debug("Key Characteristic {} from device {}: {}",
                                             lockStateCharacteristic.getUuid(), address,
-                                            DatatypeConverter.printHexBinary(keyData));
+                                            HexFormat.of().withUpperCase().formatHex(keyData));
 
                                     updateStatus(ThingStatus.ONLINE, ThingStatusDetail.NONE, "Read only mode");
 
