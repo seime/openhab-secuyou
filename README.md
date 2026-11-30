@@ -10,6 +10,15 @@ This extension adds support for
 [Secuyou Smart Lock](https://www.secuyou.dk/collections/produkter/products/secuyou-smart-lock-med-venstre-greb) for
 terrace doors.
 
+## Installation
+
+Requires openHAB 4.1 or newer. Copy
+https://github.com/seime/openhab-secuyou/releases/latest/download/no.seime.openhab.binding.bluetooth.secuyou.jar into
+your `addons` folder.
+
+Every push to `main` publishes a release named after the bundle version, as shown by `bundle:list` in the openHAB
+console. See [Releases](https://github.com/seime/openhab-secuyou/releases) for older builds.
+
 ## Supported Things
 
 Following thing type is supported by this extension:
